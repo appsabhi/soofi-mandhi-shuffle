@@ -1,0 +1,379 @@
+:root {
+  --brand-navy: #071429;
+  --navy-primary: #071b36;
+  --navy-secondary: #102b50;
+  --gold-accent: #f2ba16;
+  --gold-soft: #f5d87e;
+  --ivory: #f8f5ee;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--ivory);
+  background: var(--brand-navy);
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--brand-navy);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, var(--navy-secondary) 0%, var(--brand-navy) 65%);
+  overflow: hidden;
+}
+
+.reel-frame {
+  position: relative;
+  width: min(100vw, 56.25vh);
+  height: min(177.777vw, 100vh);
+  max-height: 1920px;
+  overflow: hidden;
+  background: var(--navy-primary);
+  aspect-ratio: 9 / 16;
+  box-shadow: 0 24px 80px rgba(3, 8, 18, 0.72);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--brand-navy) 0%,
+    var(--navy-primary) 34%,
+    var(--navy-secondary) 52%,
+    var(--brand-navy) 100%
+  );
+}
+
+/* Soft overhead directional studio light */
+.studio-glow {
+  position: absolute;
+  inset: 0 0 56%;
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(242, 186, 22, 0.08), transparent 58%),
+    radial-gradient(ellipse at 50% 72%, rgba(248, 245, 238, 0.055), transparent 64%);
+  pointer-events: none;
+}
+
+/* Official untouched Soofi Mandi logo centered near top */
+.brand-header {
+  position: absolute;
+  z-index: 260;
+  top: 5.5%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.brand-logo {
+  display: block;
+  width: 50%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Synchronized countdown timer placed cleanly at the bottom below the cloches */
+.timer-zone {
+  position: absolute;
+  z-index: 260;
+  bottom: 5%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.timer-display {
+  display: grid;
+  place-items: center;
+  min-width: 72px;
+}
+
+.timer-number {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(34px, 7.2vh, 88px);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--ivory);
+  text-shadow:
+    0 2px 0 rgba(242, 186, 22, 0.45),
+    0 8px 26px rgba(3, 8, 18, 0.85),
+    0 0 24px rgba(242, 186, 22, 0.24);
+}
+
+.timer-bar-track {
+  width: 34%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(248, 245, 238, 0.16);
+  overflow: hidden;
+}
+
+.timer-bar-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold-accent));
+  will-change: transform;
+}
+
+/* Outer anchor sits at (50%, 0); motion engine sets exact translate3d(x, y, 0) scale(s) */
+.cloche-anchor {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 17.4%;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cloche-inner {
+  position: relative;
+  width: 100%;
+  transform: translate(-50%, -50%);
+}
+
+.cloche-number-badge {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  min-width: clamp(18px, 2.5vh, 28px);
+  height: clamp(18px, 2.5vh, 28px);
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(7, 20, 41, 0.92);
+  border: 1.5px solid rgba(242, 186, 22, 0.88);
+  color: var(--ivory);
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(9px, 1.35vh, 14px);
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(3, 6, 14, 0.78);
+  pointer-events: none;
+  animation: badgeFadeIn 0.35s ease-out both;
+}
+
+@keyframes badgeFadeIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.cloche-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Grounded contact shadow on the circular stage */
+.cloche-shadow-anchor {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 17.4%;
+  height: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.cloche-shadow-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  transform: translate(-50%, -50%);
+}
+
+.cloche-shadow-ellipse {
+  position: absolute;
+  left: 50%;
+  top: 81%;
+  width: 68%;
+  height: 19%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(3, 6, 14, 0.9) 0%,
+    rgba(3, 6, 14, 0.56) 46%,
+    rgba(3, 6, 14, 0) 78%
+  );
+}
+
+/* Food platter anchored identically to the owning cloche */
+.food-anchor {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9.4%;
+  height: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.food-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  transform: translate(-50%, -18%);
+}
+
+.mandhi-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgba(3, 6, 14, 0.72));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Non-animated centering wrapper aligned pixel-for-pixel with mandhi.png's visual center */
+.mandhi-gold-ring-wrap {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 128%;
+  aspect-ratio: 2.15 / 1;
+  transform: translate(-50%, -14%);
+  pointer-events: none;
+}
+
+.mandhi-gold-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(242, 186, 22, 0.85);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(242, 186, 22, 0.24) 0%,
+    rgba(242, 186, 22, 0.06) 58%,
+    transparent 76%
+  );
+  box-shadow: 0 0 24px rgba(242, 186, 22, 0.4);
+}
+
+/* Phase caption positioned cleanly above the bottom timer */
+.phase-caption {
+  position: absolute;
+  z-index: 260;
+  bottom: 15.2%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(14px, 2.2vh, 26px);
+  letter-spacing: 0.12em;
+  color: rgba(248, 245, 238, 0.86);
+  text-shadow: 0 2px 12px rgba(3, 8, 18, 0.9);
+  pointer-events: none;
+}
+
+/* Bottom customer guessing period ("WHERE IS YOUR MANDHI?" + 5s countdown) */
+.guess-zone {
+  position: absolute;
+  z-index: 260;
+  bottom: 5.2%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.guess-headline {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(14px, 2.5vh, 30px);
+  letter-spacing: 0.14em;
+  color: var(--ivory);
+  text-shadow: 0 3px 16px rgba(3, 8, 18, 0.95);
+}
+
+.guess-timer-row {
+  display: grid;
+  place-items: center;
+  min-height: clamp(32px, 5.4vh, 66px);
+}
+
+.guess-timer-number {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(28px, 5.4vh, 66px);
+  line-height: 1;
+  color: var(--gold-soft);
+  text-shadow:
+    0 2px 0 rgba(242, 186, 22, 0.4),
+    0 6px 20px rgba(3, 8, 18, 0.92),
+    0 0 22px rgba(242, 186, 22, 0.28);
+}
+
+.guess-bar-track {
+  width: 44%;
+}
+
+/* Final reveal headline */
+.final-headline {
+  position: absolute;
+  z-index: 260;
+  bottom: 8.2%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.final-rule {
+  width: 24%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+}
+
+.final-headline span {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(16px, 2.9vh, 36px);
+  letter-spacing: 0.18em;
+  color: var(--gold-soft);
+  text-shadow:
+    0 4px 18px rgba(3, 8, 18, 0.95),
+    0 0 22px rgba(242, 186, 22, 0.25);
+}
+
+@media (max-aspect-ratio: 9/16) {
+  .reel-frame {
+    width: 100vw;
+    height: 177.777vw;
+  }
+}
